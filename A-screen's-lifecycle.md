@@ -15,6 +15,7 @@ Imagine the game `game` is currently displaying `screenA`. Then, `screenB` is pu
 * And from then on, in every render pass (`game.render(1F)`) the new screen is rendered:
 	* `screenB.render(1F)`
 
+<br/>
 
 ***
 
