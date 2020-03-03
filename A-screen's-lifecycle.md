@@ -1,6 +1,6 @@
 Imagine the game `game` is currently displaying `screenA`. Then, `screenB` is pushed using the transition `transition`. While this is happening, the following is going on internally:
 * `game.getScreenManager().pushScreen("b", "t")`
-* In the first render pass (`game.render(1F)`) after that:
+* In the first render pass (`game.render(1F)`) after that: <sup>[1](#1-note-1)</sup>
 	* the input handlers of `screenA` are unregistered
 	* `screenB.show()`
 	* `transition.reset()`
@@ -10,7 +10,16 @@ Imagine the game `game` is currently displaying `screenA`. Then, `screenB` is pu
 * ...until the transition is done:
 	* `screenA.hide()`
 	* the input handlers of `screenB` are registered
-	* a new transition is polled (it is checked whether there was another call to `pushScreen()` while the transition was going on)
+	* a new transition is polled (it is checked whether there was another call to `pushScreen()` while the transition was going on)<sup>[2](#2-note-2)</sup>
 	* if there is no new transition queued: `screenB.render(1F)`
 * And from then on, in every render pass (`game.render(1F)`) the new screen is rendered:
 	* `screenB.render(1F)`
+
+
+***
+
+#### <sup>1</sup> Note 1:
+After a screen was pushed, the actual change of the screen happens in the first `game.render(...)` call after that. This ensures that `Screen#show()` and `Screen#hide()` are only called on the rendering thread.
+
+#### <sup>2</sup> Note 2:
+If there is a transition still going on while a new one is pushed, the new one is queued until the current one is finished. 
