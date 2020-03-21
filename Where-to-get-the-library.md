@@ -31,3 +31,5 @@ dependencies {
     <version>0.X</version>
 </dependency>
 ```
+
+To get the library working with GWT take a look [here](https://github.com/crykn/libgdx-screenmanager/wiki/How-to-get-it-working-with-GWT).
