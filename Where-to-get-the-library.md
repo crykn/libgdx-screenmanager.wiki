@@ -1,6 +1,6 @@
-This library is on jitpack ([![Release](https://jitpack.io/v/crykn/libgdx-screenmanager.svg)](https://jitpack.io/#crykn/libgdx-screenmanager) ), so can very easily be used in one's favourite dependency management framework.
+This library is on jitpack ([![Release](https://jitpack.io/v/crykn/libgdx-screenmanager.svg)](https://jitpack.io/#crykn/libgdx-screenmanager) ), so can very easily be used in one's favourite dependency management framework. To get the library working with GWT take a look [here](https://github.com/crykn/libgdx-screenmanager/wiki/How-to-get-it-working-with-GWT).
 
-### Gradle:
+## Gradle:
 
 ```
 repositories {
@@ -14,7 +14,7 @@ dependencies {
 }
 ```
 
-### Maven:
+## Maven:
 
 ```
 <repositories>
@@ -31,5 +31,3 @@ dependencies {
     <version>X.Y.Z</version>
 </dependency>
 ```
-
-To get the library working with GWT take a look [here](https://github.com/crykn/libgdx-screenmanager/wiki/How-to-get-it-working-with-GWT).
