@@ -10,7 +10,7 @@ repositories {
 ```
 ```
 dependencies {
-    implementation 'com.github.crykn:libgdx-screenmanager:0.X'
+    implementation 'com.github.crykn:libgdx-screenmanager:X.Y.Z'
 }
 ```
 
@@ -28,7 +28,7 @@ dependencies {
 <dependency>
     <groupId>com.github.crykn</groupId>
     <artifactId>libgdx-screenmanager</artifactId>
-    <version>0.X</version>
+    <version>X.Y.Z</version>
 </dependency>
 ```
 
