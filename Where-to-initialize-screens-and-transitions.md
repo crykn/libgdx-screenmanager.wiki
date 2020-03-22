@@ -2,7 +2,7 @@ Screens and transitions are intended as classes that are instantiated _once_ and
 
 _The following is true for screens <u>and</u> transitions, but for ease of reading it will just be about screens. Some methods may be named differently for transitions, see [ScreenTransition.java](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/ScreenTransition.java)._
 
-**Initialization:** Screens get initialized once. To handle this, just implement their `create()` method. The initialization is happening automatically when the screen is first shown. If it is wanted to initialize a screen manually, e.g. when all the screen's assets have been loaded by an asset screen `ManagedScreen#initializeScreen()` can be called. 
+**Initialization:** Screens get initialized once. To handle this, just implement their `create()` method. The initialization is happening automatically when the screen is first shown. If it is wanted to initialize a screen manually, e.g. when all the screen's assets have been loaded by an asset screen, `ManagedScreen#initializeScreen()` can be called. 
 
 **State reset:** If needed, the state of a screen can be reset by overriding `Screen#show()`. This is mostly needed when the UI is built at the start and then individual values change (e.g. the player's name, because he has chosen a differen one).
 
@@ -69,7 +69,7 @@ public class TestScreen extends ManagedScreen {
 	public void show() {
 		super.show();
 
-		// Change the player name whenever the screen is shown,
+		// Set the player name whenever the screen is shown,
 		// because the player could have changed it by now
 		this.playerNameLabel.setText(game.getConfig().getPlayerName());
 	}
