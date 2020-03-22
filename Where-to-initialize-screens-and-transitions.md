@@ -67,6 +67,7 @@ public class TestScreen extends ManagedScreen {
 
 	@Override
 	public void show() {
+		// Is called whenever the screen is pushed again
 		super.show();
 
 		// Set the player name whenever the screen is shown,
