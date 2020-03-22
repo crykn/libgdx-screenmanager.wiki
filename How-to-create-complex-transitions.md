@@ -21,5 +21,5 @@ game.getScreenManager().pushScreen("green", "sliding_out_transition");
 
 A blank screen as an in-between between two transitions can be very easily created by extending `ManagedScreen` (or the subclass you're using in your game) and leaving its method bodies empty. 
 
-By overriding `getClearColor()` the background color of this screen can be changed. In other cases it may prove useful to use a screen that is rendering a static image as an intermediary between two transitions.
+By overriding `getClearColor()` the background color of this screen can be changed (this would be the way for implementing a fade-to-color transition). In other cases it may prove useful to use a screen that is rendering a static image as an intermediary between two transitions.
 
