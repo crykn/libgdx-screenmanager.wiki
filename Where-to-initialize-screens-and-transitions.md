@@ -1,4 +1,4 @@
-Screens and transitions are intended as classes that are instantiated _once_ and then being reused again and again when they are pushed (`ScreenManager.pushScreen("screen-name", "transition-name")`). This has proven especially useful in games where the assets are loaded at the beginning of the game, but can be utilized in other game types as well. 
+Screens and transitions are intended as classes that are instantiated _once_ and then being reused again and again when they are pushed (`ScreenManager.pushScreen("screen-name", "transition-name")`). This minimises the instantiations and disposals of objects and has proven especially useful in games where the assets are loaded at the beginning of the game, but can be utilized in other game types as well. 
 
 _The following is true for screens <u>and</u> transitions, but for ease of reading it will just be about screens. Some methods may be named differently for transitions, see [ScreenTransition.java](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/ScreenTransition.java)._
 
