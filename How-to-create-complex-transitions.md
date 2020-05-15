@@ -23,3 +23,23 @@ A blank screen as an in-between between two transitions can be very easily creat
 
 By overriding `getClearColor()` the background color of this screen can be changed (this would be the way for implementing a fade-to-color transition). In other cases it may prove useful to use a screen that is rendering a static image as an intermediary between two transitions.
 
+## Utilising Scene2d actions
+
+Furthermore, transitions can be combined with Scene2D's [Actions](https://github.com/libgdx/libgdx/wiki/Scene2d#actions):
+
+```java
+// This can, for example, be used in a button click listener in the main menu of your game
+@Override
+protected void onClick() {
+	// Fade out ui elements over 0.45 seconds
+	Action firstAction = Actions.parallel(Actions.alpha(0F, 0.45F, Interpolation.pow2In)
+
+	// After 0.35 seconds start the transition, so the screen backgrounds begin to blend
+	SequenceAction secondActionSequence = new SequenceAction();
+	secondActionSequence(Actions.delay(0.35F));
+	secondActionSequence.addAction(Actions.run(() -> application
+		.getScreenManager().pushScreen("next_screen_name", "blendingTransition")));
+
+	stage.addAction(firstAction, secondActionSequence));
+}
+```
