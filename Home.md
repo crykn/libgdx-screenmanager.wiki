@@ -5,6 +5,7 @@
    * [[GWT Support|How to get it working with GWT]]
 * **Usage & Features**
    * [[Quickstart|Example Code]]
+   * [[Available transitions]]
    * [[Screen Lifecycle|A screen's lifecycle]]
    * [[Initialise stuff|Where to initialise screens and transitions]]
 * **Advanced Stuff**
