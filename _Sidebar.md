@@ -8,7 +8,7 @@
       * [[List of effects|Available transitions]]
       * [[GL Transitions|How to use GL Transitions]]
       * [[Complex transitions|How to create complex transitions]]
-   * [[Screen Lifecycle|A screen's lifecycle]]
    * [[Initialise stuff|Where to initialise screens and transitions]]
 * **Technical stuff**
+   * [[Screen Lifecycle & Gameloop|A screen's lifecycle]]
    * [[NestableFrameBuffer|Custom FrameBuffer implementation]]
