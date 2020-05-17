@@ -1,4 +1,4 @@
-libgdx-screenmanager offers a few transition effects out of the box: 
+libgdx-screenmanager offers a few transition effects [out of the box](https://github.com/crykn/libgdx-screenmanager/tree/master/src/main/java/de/eskalon/commons/screen/transition/impl): 
 
 - [`BlendingTransition`](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/impl/BlendingTransition.java): blends two screens together over a certain time interval
 - [`SlidingInTransition`](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/impl/SlidingInTransition.java): the new screen is sliding in
