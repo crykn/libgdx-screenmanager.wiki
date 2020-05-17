@@ -1,3 +1,5 @@
+Screens and transitions offer a lot of different methods (#show(), #hide(), #render(), #reset(), etc.). It's not always easy to figure out when each method is invoked and who calls whom. The following paragraphs detail what would happen in a normal game loop.
+
 Imagine the game `game` is currently displaying `screenA`. Then, `screenB` is pushed using the transition `transition`. While this is happening, the following is going on internally:
 * `game.getScreenManager().pushScreen("b", "t")`
 * In the first render pass (`game.render(1F)`) after that: <sup>[1](#1-note-1)</sup>
