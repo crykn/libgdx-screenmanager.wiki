@@ -1,10 +1,16 @@
-Screens and transitions are intended as classes that are instantiated _once_ and then being reused again and again when they are pushed (`ScreenManager.pushScreen("screen-name", "transition-name")`). This minimises the instantiations and disposals of objects and has proven especially useful in games where the assets are loaded at the beginning of the game, but can be utilized in other game types as well. 
+Screens and transitions are intended as classes that are instantiated _once_ and then being reused again and again when they are pushed (`ScreenManager.pushScreen("screen-name", "transition-name")`). This minimises the instantiations and disposals of objects and has proven especially useful in games where the assets are loaded at the beginning of the game. However, it can be utilised in other types of games as well. 
 
 _The following is true for screens <u>and</u> transitions, but for ease of reading it will just be about screens. Some methods may be named differently for transitions, see [ScreenTransition.java](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/ScreenTransition.java)._
 
-**Initialization:** Screens get initialized once. To handle this, just implement their `create()` method. The initialization is happening automatically when the screen is first shown. If it is wanted to initialize a screen manually, e.g. when all the screen's assets have been loaded by an asset screen, `ManagedScreen#initializeScreen()` can be called. 
+<br/>
 
-**State reset:** If needed, the state of a screen can be reset by overriding `Screen#show()`. This is mostly needed when the UI is built at the start and then individual values change (e.g. the player's name, because he has chosen a differen one).
+**Usually the creation and usage of a screen involves two steps:**
+
+1. **Initialisation:** Screens get initialised once. 
+   * This is happening automatically when the screen is first shown. To handle the initialisation in your game, just implement the screen's `create()` method. 
+   * If it is wanted to initialise a screen manually, e.g. when all the screen's assets have been loaded by an asset screen, `ManagedScreen#initializeScreen()` can be called (which internally calls #create()). 
+
+2. **State (re)set:** If needed, the state of a screen can be reset by overriding `Screen#show()`. This is mostly needed when the UI is built at the start (in the initialisation phase) and then individual values change, e.g. a new game is started and all of the UI's text fields (for example the player's name) have to be set to their new values.
 
 <br/>
 
@@ -14,7 +20,6 @@ _The following is true for screens <u>and</u> transitions, but for ease of readi
 public class TestScreen extends ManagedScreen {
 
 	public static final String BACKGROUND_PATH = "no_thing_to_see.jpg";
-	public static final String LOGO_PATH = "asdf.png";
 
 	private MyGdxGame game;
 
@@ -36,17 +41,11 @@ public class TestScreen extends ManagedScreen {
 		addInputProcessor(stage);
 
 		this.backgroundTexture = game.getAssetManager().get(BACKGROUND_PATH); // the assets were loaded previously
-		Texture logoTexture = game.getAssetManager().get(LOGO_PATH);
 
-		Image logoImage = new Image(logoTexture);
-		this.playerNameLabel = new Label(game.VERSION, skin);
-		ImageTextButton startButton = new ImageTextButton("Start Game", skin);
-		// startButton.addListener(...);
-
+		this.playerNameLabel = new Label("-- name not set --", skin);
 		Table mainTable = new Table();
-		mainTable.add(logoImage).padBottom(25f).padTop(-120f).row();
-		mainTable.add(playerNameLabel).padBottom(11f).row();
-		mainTable.add(startButton).padBottom(11f).row();
+		mainTable.add(playerNameLabel).padBottom(25F).row();
+		// ...
 		stage.addActor(mainTable);
 		mainTable.setFillParent(true);
 	}
