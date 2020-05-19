@@ -11,4 +11,5 @@
    * [[Initialise stuff|Where to initialise screens and transitions]]
 * **Technical stuff**
    * [[Screen Lifecycle & Gameloop|A screen's lifecycle]]
+   * [[Config Options]]
    * [[NestableFrameBuffer|Custom FrameBuffer implementation]]
