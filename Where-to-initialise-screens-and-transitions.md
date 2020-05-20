@@ -1,6 +1,6 @@
 Screens and transitions are intended as classes that are instantiated _once_ and then being reused again and again when they are pushed (`ScreenManager.pushScreen("screen-name", "transition-name")`). This minimises the instantiations and disposals of objects and has proven especially useful in games where the assets are loaded at the beginning of the game. However, it can be utilised in other types of games as well. 
 
-_The following is true for screens <u>and</u> transitions, but for ease of reading it will just be about screens. Some methods may be named differently for transitions, see [ScreenTransition.java](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/ScreenTransition.java)._
+_While the following only talks about screens for ease of reading, most of it is true for transitions as well. Some methods may be named differently, see [ScreenTransition.java](https://github.com/crykn/libgdx-screenmanager/blob/master/src/main/java/de/eskalon/commons/screen/transition/ScreenTransition.java)._
 
 <br/>
 
@@ -11,6 +11,7 @@ _The following is true for screens <u>and</u> transitions, but for ease of readi
    * If it is wanted to initialise a screen manually, e.g. when all the screen's assets have been loaded by an asset screen, `ManagedScreen#initializeScreen()` can be called (which internally calls #create()). 
 
 2. **State (re)set:** If needed, the state of a screen can be reset by overriding `Screen#show()`. This is mostly needed when the UI is built at the start (in the initialisation phase) and then individual values change, e.g. a new game is started and all of the UI's text fields (for example the player's name) have to be set to their new values.
+   * **Advanced:** if needed, parameters can be given to a pushed screen (`ScreenManager#pushScreen(String, String, Object...)` -> screen_name, transition_name, params). Those arguments can be accessed in the `show()` method of the screen via the `ManagedScreen#pushParams` variable.
 
 <br/>
 
