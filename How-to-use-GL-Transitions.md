@@ -3,3 +3,18 @@ The [GL Transitions](https://gl-transitions.com/gallery) project provides a very
 The library provides the `GLTransitionsShaderTransition` class (excuse the verbose name), which takes care of creating a vertex and a fragment shader and just needs to be given the GL Transitions code. The following gif is an example using three of the transitions from the project ([GlitchMemories](https://gl-transitions.com/editor/GlitchMemories), [BowTieHorizontal](https://gl-transitions.com/editor/BowTieHorizontal) and [luminance_melt](https://gl-transitions.com/editor/luminance_melt)):
 
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/gl_transitions_1.gif)
+
+## Some example code
+
+This is a simple example using the [CircleCrop](https://gl-transitions.com/editor/CircleCrop) transition by fkuteken. There are a few steps that have to be taken care of before being able to use the transition:
+* As the transition is using one uniform (`bgcolor`), it has to be set. This can be done programatically (by using `GLTransitionsShaderTransition#getProgram()#setUniform...)` or by uncommenting the default uniform in the code itself (see [line 5](https://gl-transitions.com/editor/CircleCrop)).
+* According to the [spec](https://github.com/gl-transitions/gl-transitions#gl-transition), GL Transitions can use `ratio` as a contextual variable. As CircleCrop is using `ratio` (see [line 7](https://gl-transitions.com/editor/CircleCrop)), it has to be set. This can either be done by replacing every mention of ratio in the text with the current screen ratio or by simply adding a corresponding uniform (`uniform float ratio;`).
+
+```java
+String simpleZoomText = "..."; // The code for the GL Transitions shader at hand
+
+GLTransitionsShaderTransition simpleZoomShader = new GLTransitionsShaderTransition(
+		uiCamera, 0.9F, Interpolation.smooth);
+simpleZoomShader.compileGLTransition(simpleZoomText.getString());
+game.getScreenManager().addScreenTransition("simple_zoom", simpleZoomShader);
+```
