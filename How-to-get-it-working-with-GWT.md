@@ -10,12 +10,11 @@ api "com.github.crykn:libgdx-screenmanager:X.Y.Z"
 ### HTML project
 (2) Add these dependencies (_build.gradle_):
 ```
+implementation project(':core')
 api "com.github.crykn:libgdx-screenmanager:X.Y.Z:sources"
+api "com.github.crykn:libgdx-screenmanager-gwt:X.Y.Z"
 api "com.github.crykn:libgdx-screenmanager-gwt:X.Y.Z:sources"
-api "com.google.guava:guava-gwt:A.B-jre:sources"
 ```
-
-The right version for guava can be found [here](https://github.com/crykn/libgdx-screenmanager/blob/master/build.gradle#L57).
 
 (3) Add these entries to your module file (_GdxDefinition.gwt.xml_):
 ```
