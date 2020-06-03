@@ -1,3 +1,4 @@
+## The problem
 The default [`FrameBuffer`](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/glutils/FrameBuffer.java) of libGDX doesn't support nested framebuffers. This leads to weird bugs, when one framebuffer is used inside another one (see the example below).
 
 ```java
@@ -22,5 +23,5 @@ Generally, framebuffers work the following way:
 
 When framebuffers are nested, this leads to the following bug: In the example above, in the `fbo1.end()`-call the libGDX implementation of `FrameBuffer` would bind the _default_ framebuffer again. But actually fbo0 should be bound, as the rendering is supposed to happen in that framebuffer.  To fix this behaviour, the `NestableFrameBuffer` tracks what framebuffer was bound before it began to draw. So if `end()` is called on a `NestedFrameBuffer`, the _previously bound_ buffer can be re-bound again.
 
-### Consequences for the user
+## Consequences for the user
 For this reason, any framebuffer that is used inside of a screen has to be a [`NestableFrameBuffer`](https://github.com/crykn/guacamole/blob/master/gdx/src/main/java/de/damios/guacamole/gdx/NestableFrameBuffer.java), otherwise there will be problems when a transition from or to that screen is rendered.
