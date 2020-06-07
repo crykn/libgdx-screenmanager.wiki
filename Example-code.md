@@ -5,7 +5,7 @@ There are three simple steps involved in doing so:
 2. All screen have to inherit from `ManagedScreen`.
 3. Screens and transitions have to be registered with the screen manager before they can be used.
 
-After that screens can be pushed like that: `game.getScreenManager().pushScreen("screen-name", "transition-name")`. If no transition should be used, just call `pushScreen("screen-name", null)`.
+After that, screens can be pushed like that: `game.getScreenManager().pushScreen("screen-name", "transition-name")`. If no transition should be used, just call `pushScreen("screen-name", null)`.
 
 In practice, this is how a game class could look like:
 
