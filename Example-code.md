@@ -43,4 +43,4 @@ A full example can be found [here](https://github.com/crykn/libgdx-screenmanager
 **Some other notes:**
 * Input processors have to be added in a screen via `#addInputProcessor(...)`. This is needed so the input processors of a screen can be automatically registered/unregistered when the screen is shown/hidden.
 * Screens are basically intended as singletons: they are created once and then reused again and again. How a changing state can be handled with this is detailed [[here|Where to initialise screens and transitions]].
-* ManagedScreens do _not_ need to call `Gdx.gl.glClearColor(0, 0, 0, 0);`in their `render()` method. The screen is automatically cleared by the screen manager. To set a color, override `getClearColor()`.
+* ManagedScreens do _not_ need to call `Gdx.gl.glClearColor(0, 0, 0, 0);`in their `render()` method. The screen is automatically cleared by the screen manager. To set a specific color, override `getClearColor()`.
