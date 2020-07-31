@@ -32,14 +32,14 @@ Furthermore, transitions can be combined with Scene2D's [Actions](https://github
 @Override
 protected void onClick() {
 	// Fade out ui elements over 0.45 seconds
-	Action firstAction = Actions.parallel(Actions.alpha(0F, 0.45F, Interpolation.pow2In)
+	Action firstAction = Actions.alpha(0F, 0.45F, Interpolation.pow2In);
 
-	// After 0.35 seconds start the transition, so the screen backgrounds begin to blend
+	// After 0.35 seconds start the transition, so the screens begin to blend
 	SequenceAction secondActionSequence = new SequenceAction();
 	secondActionSequence(Actions.delay(0.35F));
 	secondActionSequence.addAction(Actions.run(() -> application
 		.getScreenManager().pushScreen("next_screen_name", "blendingTransition")));
 
-	stage.addAction(firstAction, secondActionSequence));
+	stage.addAction(Actions.parallel(firstAction, secondActionSequence));
 }
 ```
