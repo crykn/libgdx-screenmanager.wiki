@@ -3,7 +3,7 @@
    * [[Basic Instructions|Where to get the library]]
    * [[GWT Support|How to get it working with GWT]]
 * **Usage**
-   * [[Quickstart|Example Code]]
+   * [[Quickstart!|Quickstart]]
    * **Screen Lifecycle**
      * [[Lifecycle|Screen Lifecycle]]
      * [[Example Game Loop|Lifecycle Example]]
