@@ -1,4 +1,4 @@
-* **[[Wiki|Home]]**
+* **[[Home|Home]]**
 * **Setup**
    * [[Basic Instructions|Where to get the library]]
    * [[GWT Support|How to get it working with GWT]]
