@@ -9,6 +9,7 @@ _While the following only talks about screens for ease of reading, most of it is
 1. **Initialisation:** Screens get initialised once. 
    * This is happening automatically when the screen is first shown. To handle the initialisation in your game, just implement the screen's `create()` method. 
    * If it is wanted to initialise a screen manually, e.g. when all the screen's assets have been loaded by an asset screen, `ManagedScreen#initializeScreen()` can be called (which internally calls #create()). 
+   * Right after `create()`, the `resize(int, int)` method is called, so any operations requiring the screen size may happen there.
 
 2. **State (re)set:** If needed, the state of a screen can be reset by overriding `Screen#show()`. This is mostly needed when the UI is built at the start (in the initialisation phase) and then individual values change, e.g. a new game is started and all of the UI's text fields (for example the player's name) have to be set to their new values.
    * **Advanced:** if needed, parameters can be given to a pushed screen (`ScreenManager#pushScreen(String, String, Object...)` -> screen_name, transition_name, params). Those arguments can be accessed in the `show()` method of the screen via the `ManagedScreen#pushParams` variable.
