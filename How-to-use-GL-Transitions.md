@@ -7,7 +7,7 @@ The library provides the `GLTransitionsShaderTransition` class (excuse the verbo
 ## Some example code
 
 This is a simple example using the [CircleCrop](https://gl-transitions.com/editor/CircleCrop) transition by fkuteken. There are a few steps that have to be taken care of before being able to use the transition:
-* As the transition is using one uniform (`bgcolor`), it has to be set. This can be done programatically (by using `GLTransitionsShaderTransition#getProgram()#setUniform...)` or by uncommenting the default uniform in the code itself (see [line 5](https://gl-transitions.com/editor/CircleCrop)).
+* As the transition is using one uniform (`bgcolor`), it has to be set. This can be done programatically (by using `GLTransitionsShaderTransition#getProgram()#setUniform...`) or by uncommenting the default uniform in the code itself (see [line 5](https://gl-transitions.com/editor/CircleCrop)).
 * According to the [spec](https://github.com/gl-transitions/gl-transitions#gl-transition), GL Transitions can use `ratio` as a contextual variable. As CircleCrop is using `ratio` (see [line 7](https://gl-transitions.com/editor/CircleCrop)), it has to be set. This can either be done by replacing every mention of ratio in the text with the current screen ratio or by simply adding a corresponding uniform (`uniform float ratio;`).
 
 ```java
