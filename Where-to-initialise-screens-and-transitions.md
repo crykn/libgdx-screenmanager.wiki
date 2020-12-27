@@ -71,8 +71,8 @@ public class TestScreen extends ManagedScreen {
 		// Is called whenever the screen is pushed again
 		super.show();
 
-		// Set the player name whenever the screen is shown,
-		// because the player could have changed it by now
+		// Set the player name whenever the screen is shown, because the 
+		// player could have changed it since the screen was last shown
 		this.playerNameLabel.setText(game.getConfig().getPlayerName());
 	}
 
