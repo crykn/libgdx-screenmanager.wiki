@@ -13,8 +13,7 @@ This is a simple example using the [CircleCrop](https://gl-transitions.com/edito
 ```java
 String simpleZoomText = "..."; // The code for the GL Transitions shader at hand
 
-GLTransitionsShaderTransition simpleZoomShader = new GLTransitionsShaderTransition(
-		uiCamera, 0.9F, Interpolation.smooth);
+GLTransitionsShaderTransition simpleZoomShader = new GLTransitionsShaderTransition(0.9F, Interpolation.smooth);
 simpleZoomShader.compileGLTransition(simpleZoomText.getString());
 game.getScreenManager().addScreenTransition("simple_zoom", simpleZoomShader);
 ```
