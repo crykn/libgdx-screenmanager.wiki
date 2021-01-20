@@ -25,7 +25,7 @@ By overriding `getClearColor()` the background color of this screen can be chang
 
 ## Utilising Scene2d actions
 
-Furthermore, transitions can be combined with Scene2D's [Actions](https://github.com/libgdx/libgdx/wiki/Scene2d#actions):
+Furthermore, transitions can be combined with Scene2d's [Actions](https://github.com/libgdx/libgdx/wiki/Scene2d#actions):
 
 ```java
 // This can, for example, be used in a button click listener in the main menu of your game
