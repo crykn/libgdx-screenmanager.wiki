@@ -1,18 +1,18 @@
 ## The basics of transition effects
 
-Transition effects always happen from one screen to another, see the following example:
+**Transition effects always happen from one screen to another, as can be seen in the following example.** To be specific, the effects are always rendered using the whole visible area (= window). This means that if there are any black bars (for example due to the use of a StretchViewport) these bars are also included in the transition.<sup>[1](#1-note-1)</sup>
 
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/wiki/basic_transition_2.gif)
 > ###### The red screen is transitioning to the purple screen
 
 ## Complex transitions
 
-Sometimes there is a need for more complex transitions. One example would be chaining of different transition effects:
+Sometimes there is a need for more complex transitions. One example would be the chaining of different transition effects:
 
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/wiki/complex_transition.gif)
 > ###### The blue screen is falling out and then the red screen is coming in
 
-For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in scuccession, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L25-L29)):
+For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in succession, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L25-L29)):
 
 ```
 game.getScreenManager().pushScreen("blank", "slicing_transition");
@@ -43,3 +43,10 @@ protected void onClick() {
 	stage.addAction(Actions.parallel(firstAction, secondActionSequence));
 }
 ```
+
+<br/>
+
+***
+
+#### <sup>1</sup> Note 1:
+To disable this behaviour, either use a transition effect where this is not noticeable (e.g., a blending transition or shader transitions) or create a custom version of the transition effect in question by adapting viewports and `batch.draw(...)` calls as needed.
