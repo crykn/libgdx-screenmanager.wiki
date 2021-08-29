@@ -12,7 +12,7 @@ Sometimes there is a need for more complex transitions. One example would be the
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/wiki/complex_transition.gif)
 > ###### The blue screen is falling out and then the red screen is coming in
 
-For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in succession, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L25-L29)):
+For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in succession, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L27-L31)):
 
 ```
 game.getScreenManager().pushScreen("blank", "slicing_transition");
