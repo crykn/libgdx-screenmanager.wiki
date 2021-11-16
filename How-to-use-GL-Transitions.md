@@ -1,4 +1,4 @@
-The [GL Transitions](https://gl-transitions.com/gallery) project provides a very nice selection of custom made transition shaders. Most of them are licensed under the permissive [MIT license](https://opensource.org/licenses/MIT), so they can easily be integrated into one's project. As all their shaders adhere to the [GL Transition Specification v1](https://github.com/gl-transitions/gl-transitions#gl-transition-specification-v1), they can be used in libgdx-screenmanager without much hassle.
+The [GL Transitions](https://gl-transitions.com/gallery) project provides a very nice selection of custom-made transition shaders. Most of them are licensed under the permissive [MIT license](https://opensource.org/licenses/MIT), so they can easily be integrated into one's project. As all their shaders adhere to the [GL Transition Specification v1](https://github.com/gl-transitions/gl-transitions#gl-transition-specification-v1), they can be used in libgdx-screenmanager without much hassle.
 
 The library provides the `GLTransitionsShaderTransition` class (excuse the verbose name), which takes care of creating a vertex and a fragment shader and just needs to be given the GL Transitions code. The following gif is an example using three of the transitions from the project ([GlitchMemories](https://gl-transitions.com/editor/GlitchMemories), [BowTieHorizontal](https://gl-transitions.com/editor/BowTieHorizontal) and [luminance_melt](https://gl-transitions.com/editor/luminance_melt)):
 
@@ -11,9 +11,15 @@ This is a simple example using the [CircleCrop](https://gl-transitions.com/edito
 * According to the [spec](https://github.com/gl-transitions/gl-transitions#gl-transition), GL Transitions can use `ratio` as a contextual variable. As CircleCrop is using `ratio` (see [line 7](https://gl-transitions.com/editor/CircleCrop)), it has to be set. This can either be done by replacing every mention of ratio in the text with the current screen ratio or by simply adding a corresponding uniform (`uniform float ratio;`).
 
 ```java
-String simpleZoomText = "..."; // The code for the GL Transitions shader at hand
+String circleCropText = "..."; // The code for the GL Transitions shader at hand
+float ratio = ...; // = width / height
 
-GLTransitionsShaderTransition simpleZoomShader = new GLTransitionsShaderTransition(0.9F, Interpolation.smooth);
-simpleZoomShader.compileGLTransition(simpleZoomText.getString());
-game.getScreenManager().addScreenTransition("simple_zoom", simpleZoomShader);
+GLTransitionsShaderTransition circleCropTransition = new GLTransitionsShaderTransition(0.9F, Interpolation.smooth);
+circleCropTransition.compileGLTransition("uniform float ratio;\n" + circleCropText.getString());
+
+circleCropTransition.getProgram().bind(); // you need to bind the ShaderProgram before uniforms can be set
+circleCropTransition.setUniformf("ratio", ratio);
+circleCropTransition.setUniformf("bgcolor", 0.0F, 0.0F, 0.0F, 1.0F);
+
+game.getScreenManager().addScreenTransition("circle_crop", circleCropTransition);
 ```
