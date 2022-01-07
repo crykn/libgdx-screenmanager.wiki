@@ -18,8 +18,8 @@ GLTransitionsShaderTransition circleCropTransition = new GLTransitionsShaderTran
 circleCropTransition.compileGLTransition("uniform float ratio;\n" + circleCropText.getString());
 
 circleCropTransition.getProgram().bind(); // you need to bind the ShaderProgram before uniforms can be set
-circleCropTransition.setUniformf("ratio", ratio);
-circleCropTransition.setUniformf("bgcolor", 0.0F, 0.0F, 0.0F, 1.0F);
+circleCropTransition.getProgram().setUniformf("ratio", ratio);
+circleCropTransition.getProgram().setUniformf("bgcolor", 0.0F, 0.0F, 0.0F, 1.0F);
 
 game.getScreenManager().addScreenTransition("circle_crop", circleCropTransition);
 ```
