@@ -14,6 +14,7 @@ implementation project(':core')
 api "com.github.crykn:libgdx-screenmanager:X.Y.Z:sources"
 api "com.github.crykn:libgdx-screenmanager-gwt:X.Y.Z"
 api "com.github.crykn:libgdx-screenmanager-gwt:X.Y.Z:sources"
+api "com.github.tommyettinger:formic:0.1.4:sources"
 ```
 
 (3) Add these entries to your module file (_GdxDefinition.gwt.xml_):
