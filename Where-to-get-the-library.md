@@ -18,7 +18,7 @@ project(":core") {
 
     dependencies {
         // ...
-        implementation "com.github.crykn:libgdx-screenmanager:X.Y.Z"
+        api "com.github.crykn:libgdx-screenmanager:X.Y.Z"
     }
 }
 ```
