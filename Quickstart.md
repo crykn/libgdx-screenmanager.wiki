@@ -10,7 +10,7 @@ After that, screens can be pushed like this: `game.getScreenManager().pushScreen
 In practice, this is how a game class could look like:
 
 ```java
-public class MyGdxGame extends ManagedGame<MyScreenClass, ScreenTransition> {
+public class MyGdxGame extends ManagedGame<ManagedScreen, ScreenTransition> {
 
 	@Override
 	public final void create() {
