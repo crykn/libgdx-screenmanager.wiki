@@ -8,11 +8,11 @@ The library provides the `GLTransitionsShaderTransition` class (excuse the verbo
 
 This is a simple example using the [CircleCrop](https://gl-transitions.com/editor/CircleCrop) transition by fkuteken. There are a few steps that have to be taken care of before being able to use the transition:
 * As the transition is using one uniform (`bgcolor`), it has to be set. This can be done programatically (by using `GLTransitionsShaderTransition#getProgram()#setUniform...`) or by uncommenting the default uniform in the code itself (see [line 5](https://gl-transitions.com/editor/CircleCrop); this will not work in GLSL EL, i.e. on Web, Android, iOS).
-* According to the [spec](https://github.com/gl-transitions/gl-transitions#gl-transition), GL Transitions can use `ratio` as a contextual variable. As CircleCrop is using `ratio` (see [line 7](https://gl-transitions.com/editor/CircleCrop)), it has to be set. This can either be done by replacing every mention of ratio in the text with the current screen ratio or by simply adding a corresponding uniform (`uniform float ratio;`).
+* According to the [spec](https://github.com/gl-transitions/gl-transitions#gl-transition), GL Transitions can use `ratio` as a contextual variable. As CircleCrop is using `ratio` (see [line 7](https://gl-transitions.com/editor/CircleCrop)), it has to be set. This can either be done by replacing every mention of ratio in the text with the current screen ratio or by simply adding a corresponding uniform (`uniform float ratio;`). Don't forget to update the uniform when the window is resized.
 * On some platforms (in particular the mobile and web ones), there might be further restrictions to shaders. Those will be thrown as exception when the shader is compiled. For example, to get the CircleCrop shader working on some Android devices, global variable initializers must be constant expressions. This means that you need to move the [lines 7 and 8](https://gl-transitions.com/editor/CircleCrop) within the `vec4 transition(vec2 p) {` function block. 
 
 ```java
-String circleCropText = "..."; // The code for the GL Transitions shader at hand
+String circleCropText = "..."; // The shader code from https://gl-transitions.com/editor/CircleCrop
 float ratio = ...; // = width / height
 
 GLTransitionsShaderTransition circleCropTransition = new GLTransitionsShaderTransition(0.9F, Interpolation.smooth);
