@@ -1,6 +1,6 @@
 ## The basics of transition effects
 
-**Transition effects always happen from one screen to another, as can be seen in the following example.** To be specific, the effects are always rendered using the whole visible area (= window). This means that if there are any black bars (for example due to the use of a StretchViewport) these bars are also included in the transition.<sup>[1](#1-note-1)</sup>
+**Transition effects always happen from one screen to another, as can be seen in the following example.** To be specific, the effects are always rendered using the whole visible area (= window) of the screens you are transition from and to. This means that if there are any black bars (for example due to the use of a StretchViewport) these bars are also included in the transition!<sup>[1](#1-note-1)</sup>
 
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/wiki/basic_transition_2.gif)
 > ###### The red screen is transitioning to the purple screen
@@ -12,7 +12,7 @@ Sometimes there is a need for more complex transitions. One example would be the
 ![](https://raw.githubusercontent.com/crykn/libgdx-screenmanager/master/showcase/wiki/complex_transition.gif)
 > ###### The blue screen is falling out and then the red screen is coming in
 
-For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in succession, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L27-L31)):
+For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in a row, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L27-L31)):
 
 ```
 game.getScreenManager().pushScreen("blank", "slicing_transition");
@@ -31,7 +31,7 @@ Furthermore, transitions can be combined with Scene2d's [Actions](https://github
 // This can, for example, be used in a button click listener in the main menu of your game
 @Override
 protected void onClick() {
-	// Fade out ui elements over 0.45 seconds
+	// Fade out UI elements over 0.45 seconds
 	Action firstAction = Actions.alpha(0F, 0.45F, Interpolation.pow2In);
 
 	// After 0.35 seconds start the transition, so the screens begin to blend
@@ -40,6 +40,7 @@ protected void onClick() {
 	secondActionSequence.addAction(Actions.run(() -> application
 		.getScreenManager().pushScreen("next_screen_name", "blendingTransition")));
 
+	// Add the actions
 	stage.addAction(Actions.parallel(firstAction, secondActionSequence));
 }
 ```
@@ -49,4 +50,4 @@ protected void onClick() {
 ***
 
 #### <sup>1</sup> Note 1:
-To disable this behaviour, either use a transition effect where this is not noticeable (e.g., a blending transition or shader transitions) or create a custom version of the transition effect in question by adapting viewports and `batch.draw(...)` calls as needed.
+To circumvent this behaviour, either use a transition effect where this is not noticeable (e.g., a blending transition or certain shader transitions) or create a custom version of the transition effect in question by adapting viewports and `batch.draw(...)` calls as needed.
