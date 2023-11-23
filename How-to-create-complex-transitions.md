@@ -15,8 +15,8 @@ Sometimes there is a need for more complex transitions. One example would be the
 For implementing something like this the queueing mechanics of libgdx-screenmanager have to be utilized. If `pushScreen(String, String)` is called twice (or more) in a row, all those transitions are rendered one after another. Thus, the effect above can be achieved in the following way (for a full example take a look [here](https://github.com/crykn/libgdx-screenmanager/blob/master/example/BlueScreen.java#L27-L31)):
 
 ```
-game.getScreenManager().pushScreen("blank", "slicing_transition");
-game.getScreenManager().pushScreen("green", "sliding_out_transition");
+game.getScreenManager().pushScreen(new BlankScreen(), new VerticalSlicingTransition(batch, 5, 1F));
+game.getScreenManager().pushScreen(new GreenScreen(), new SlidingOutTransition(batch, SlidingDirection.DOWN, 0.7F));
 ```
 
 A blank screen as an in-between between two transitions can be very easily created by extending `ManagedScreen` (or the subclass you're using in your game) and leaving its method bodies empty. 
@@ -38,7 +38,7 @@ protected void onClick() {
 	SequenceAction secondActionSequence = new SequenceAction();
 	secondActionSequence(Actions.delay(0.35F));
 	secondActionSequence.addAction(Actions.run(() -> application
-		.getScreenManager().pushScreen("next_screen_name", "blendingTransition")));
+		.getScreenManager().pushScreen(nextScreen, blendingTransition)));
 
 	// Add the actions
 	stage.addAction(Actions.parallel(firstAction, secondActionSequence));
