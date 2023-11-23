@@ -11,7 +11,6 @@
       * [[List of effects|Available transitions]]
       * [[GL Transitions|How to use GL Transitions]]
       * [[Complex transitions|How to create complex transitions]]
-   * [[Initialise stuff|Where to initialise screens and transitions]]
 * **Technical stuff**
    * [[Config Options]]
    * [[NestableFrameBuffer|Custom FrameBuffer implementation]]
