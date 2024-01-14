@@ -49,4 +49,5 @@ If you are using any external libraries, you need to ensure that they are using 
    Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
    Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
    ``` 
+- **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf)**
 - **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx):** libgdx-screenmanager might be compatible with gdx-vfx's `VfxFrameBuffer`s. If it is not, check out [this fork](https://github.com/crykn/gdx-vfx). 
