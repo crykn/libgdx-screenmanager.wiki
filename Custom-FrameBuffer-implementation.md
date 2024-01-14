@@ -51,3 +51,4 @@ If you are using any external libraries, you need to ensure that they are using 
    ``` 
 - **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf)**
 - **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx):** libgdx-screenmanager might be compatible with gdx-vfx's `VfxFrameBuffer`s. If it is not, check out [this fork](https://github.com/crykn/gdx-vfx). 
+- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)**: uses a copy of `NestableFrameBuffer`, so it is compatible out of the box 
