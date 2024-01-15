@@ -1,14 +1,15 @@
-Support for GWT was added in version 0.5.0. libgdx-screenmanager can be used like any other lib in GWT, as long as the source for screenmanager's dependencies is added as well. See the following example:
+Since version 0.5.0, libgdx-screenmanager is compatible with GWT. To use it, you need to set up your Gradle project as follows:
 
 ### Core project
-(1) Requires the following dependency (_build.gradle_): 
+(1) The core project requires the dependency [[specified in the setup instructions|Where-to-get-the-library#Gradle]] to be added to its _build.gradle_ file: 
 ```
 api "com.github.crykn:libgdx-screenmanager:$screenManagerVersion"
 ```
 
+**Note:** to obtain libdx-screenmanager via Gradle, Jitpack has to be added as a repository (see the guide [["Where to get the library"|Where to get the library]]) .
 
 ### HTML project
-(2) Add these dependencies (_build.gradle_):
+(2) The GWT/HTML project needs the following dependencies (_build.gradle_):
 ```
 implementation project(':core')
 
@@ -24,5 +25,3 @@ implementation "com.github.tommyettinger:formic:$formicVersion:sources"
 ```
 <inherits name="libgdx_screenmanager" />	
 ```
-
-**Note:** to obtain libdx-screenmanager via Gradle, Jitpack has to be added as a repository (see the guide [["Where to get the library"|Where to get the library]]) .
