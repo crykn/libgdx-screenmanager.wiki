@@ -78,5 +78,5 @@ If you are using any external libraries, you need to ensure that they are using 
    // Render to the screen
    sceneManager.renderColors();
    ``` 
-- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s gdx-vfx's `VfxFrameBuffer`s should be compatible with libgdx-screenmanager. If they are not, check out [this fork](https://github.com/crykn/gdx-vfx). 
-- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`
+- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s `VfxFrameBuffer`s should be compatible with libgdx-screenmanager. If they are not, check out [this fork](https://github.com/crykn/gdx-vfx). 
+- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`.
