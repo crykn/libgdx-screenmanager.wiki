@@ -27,12 +27,12 @@ For this reason, any framebuffer that is used inside of a screen has to be a [`N
 
 ```
 java.lang.IllegalStateException: The currently bound framebuffer (0) doesn't match this one. Make sure the nested framebuffers are closed in the same order they were opened in!
-at de.damios.guacamole.gdx.graphics.NestableFrameBuffer.end(NestableFrameBuffer.java:151)
-at de.damios.guacamole.gdx.graphics.NestableFrameBuffer.end(NestableFrameBuffer.java:126)
-at de.eskalon.commons.utils.ScreenFboUtils.screenToTexture(ScreenFboUtils.java:49)
-at de.eskalon.commons.screen.ScreenManager.render(ScreenManager.java:309)
-at de.eskalon.commons.screen.ScreenManager.render(ScreenManager.java:298)
-at de.eskalon.commons.core.ManagedGame.render(ManagedGame.java:75)
+    at de.damios.guacamole.gdx.graphics.NestableFrameBuffer.end(NestableFrameBuffer.java:151)
+    at de.damios.guacamole.gdx.graphics.NestableFrameBuffer.end(NestableFrameBuffer.java:126)
+    at de.eskalon.commons.utils.ScreenFboUtils.screenToTexture(ScreenFboUtils.java:49)
+    at de.eskalon.commons.screen.ScreenManager.render(ScreenManager.java:309)
+    at de.eskalon.commons.screen.ScreenManager.render(ScreenManager.java:298)
+    at de.eskalon.commons.core.ManagedGame.render(ManagedGame.java:75)
 ```
 
 `NestableFrameBuffer`s are provided by the [guacamole](https://github.com/crykn/guacamole/) library, which is automatically included with libgdx-screenmanager.
@@ -50,7 +50,6 @@ If you are using any external libraries, you need to ensure that they are using 
    int[] previousViewport = GLUtils.getViewport();
 
    // Prepare the lights
-   rayHandler.setCombinedMatrix(camera);
    rayHandler.prepareRender();
 		
    // Restore the FBO status
@@ -78,5 +77,5 @@ If you are using any external libraries, you need to ensure that they are using 
    // Render to the screen
    sceneManager.renderColors();
    ``` 
-- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s `VfxFrameBuffer`s should be compatible with libgdx-screenmanager. If they are not, check out [this fork](https://github.com/crykn/gdx-vfx). 
+- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s `VfxFrameBuffer`s are compatible with libgdx-screenmanager, but you might need to ensure that VfxManager is using the right clear color: `vfxManager.cleanUpBuffers(getClearColor())`. If you are running into any problems, check out [this fork](https://github.com/crykn/gdx-vfx). 
 - **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`.
