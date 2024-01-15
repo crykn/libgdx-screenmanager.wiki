@@ -42,10 +42,15 @@ If you are using any external libraries, you need to ensure that they are using 
 
 - **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or do something like this:
    ```java
+   // Save the current fbo status
    int previousFBOHandle = GLUtils.getBoundFboHandle();
    int[] previousViewport = GLUtils.getViewport();
-   rayHandler.setCombinedMatrix(camera);
+
+   // Render the light
+   rayHandler.setCombinedMatrix(((OrthographicCamera) viewport.getCamera()));
    rayHandler.updateAndRender();
+
+   // Restore the fbo status
    Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
    Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
    ``` 
