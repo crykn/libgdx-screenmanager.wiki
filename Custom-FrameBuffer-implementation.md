@@ -1,4 +1,4 @@
-## The problem
+## The Problem
 The default [`FrameBuffer`](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/glutils/FrameBuffer.java) of libGDX doesn't support nested framebuffers. This leads to weird bugs, when one framebuffer is used inside another one. For instance, check out this example `render()` method:
 ```java
 fbo0.begin();
@@ -22,7 +22,7 @@ Generally, framebuffers work the following way:
 
 When framebuffers are nested, this leads to the following bug: In the example above, in the `fbo1.end()`-call the libGDX implementation of `FrameBuffer` would bind the _default_ framebuffer again. But actually fbo0 should be bound, as the rendering is supposed to happen in that framebuffer.  To fix this behaviour, the `NestableFrameBuffer` tracks what framebuffer was bound before it began to draw. So if `end()` is called on a `NestedFrameBuffer`, the _previously bound_ buffer can be re-bound again.
 
-## Consequences for users of libgdx-screenmanager
+## Consequences for Users of libgdx-screenmanager
 For this reason, any framebuffer that is used inside of a screen has to be a [`NestableFrameBuffer`](https://github.com/crykn/guacamole/blob/master/gdx/src/main/java/de/damios/guacamole/gdx/graphics/NestableFrameBuffer.java), otherwise an `IllegalStateException` is thrown: 
 
 ```
@@ -37,16 +37,16 @@ at de.eskalon.commons.core.ManagedGame.render(ManagedGame.java:75)
 
 `NestableFrameBuffer`s are provided by the [guacamole](https://github.com/crykn/guacamole/) library, which is automatically included with libgdx-screenmanager.
 
-### External libraries
+### External Libraries
 If you are using any external libraries, you need to ensure that they are using `NestableFrameBuffer`s as well. Some of the more popular libraries, where this is necessary, include:
 
-- **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or, instead of calling `rayHandler.updateAndRender()` do something like this:
+- **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or, instead of calling `rayHandler.updateAndRender()`, do something like this:
    ```java
    // Update the lights
    rayHandler.update();
 
    // Save the current FBO status
-   int previousFBOHandle = GLUtils.getBoundFboHandle();
+   int previousFBOHandle = GLUtils.getBoundFboHandle(); // GLUtils is part of https://github.com/crykn/guacamole
    int[] previousViewport = GLUtils.getViewport();
 
    // Prepare the lights
@@ -63,7 +63,7 @@ If you are using any external libraries, you need to ensure that they are using 
 - **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf):** instead of calling `sceneManager.render()`, something like this may work:
    ```java
    // Save the current FBO status
-   int previousFBOHandle = GLUtils.getBoundFboHandle();
+   int previousFBOHandle = GLUtils.getBoundFboHandle(); // GLUtils is part of https://github.com/crykn/guacamole
    int[] previousViewport = GLUtils.getViewport();
 
    // Prepare the scene
@@ -78,5 +78,5 @@ If you are using any external libraries, you need to ensure that they are using 
    // Render to the screen
    sceneManager.renderColors();
    ``` 
-- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx):** libgdx-screenmanager might be compatible with gdx-vfx's `VfxFrameBuffer`s. If it is not, check out [this fork](https://github.com/crykn/gdx-vfx). 
-- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)**: uses a copy of `NestableFrameBuffer`, so it is compatible out of the box 
+- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s gdx-vfx's `VfxFrameBuffer`s should be compatible with libgdx-screenmanager. If they are not, check out [this fork](https://github.com/crykn/gdx-vfx). 
+- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`
