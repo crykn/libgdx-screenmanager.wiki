@@ -40,20 +40,43 @@ at de.eskalon.commons.core.ManagedGame.render(ManagedGame.java:75)
 ### External libraries
 If you are using any external libraries, you need to ensure that they are using `NestableFrameBuffer`s as well. Some of the more popular libraries, where this is necessary, include:
 
-- **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or do something like this:
+- **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or, instead of calling `rayHandler.updateAndRender()` do something like this:
    ```java
-   // Save the current fbo status
+   // Update the lights
+   rayHandler.update();
+
+   // Save the current FBO status
    int previousFBOHandle = GLUtils.getBoundFboHandle();
    int[] previousViewport = GLUtils.getViewport();
 
-   // Render the light
-   rayHandler.setCombinedMatrix(((OrthographicCamera) viewport.getCamera()));
-   rayHandler.updateAndRender();
-
-   // Restore the fbo status
+   // Prepare the lights
+   rayHandler.setCombinedMatrix(camera);
+   rayHandler.prepareRender();
+		
+   // Restore the FBO status
    Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
    Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
+
+   // Render to the screen
+   rayHandler.renderOnly();
    ``` 
-- **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf)**
+- **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf):** instead of calling `sceneManager.render()`, something like this may work:
+   ```java
+   // Save the current FBO status
+   int previousFBOHandle = GLUtils.getBoundFboHandle();
+   int[] previousViewport = GLUtils.getViewport();
+
+   // Prepare the scene
+   sceneManager.renderShadows();
+   sceneManager.renderMirror();
+   sceneManager.renderTransmission();
+
+   // Restore the FBO status
+   Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
+   Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
+
+   // Render to the screen
+   sceneManager.renderColors();
+   ``` 
 - **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx):** libgdx-screenmanager might be compatible with gdx-vfx's `VfxFrameBuffer`s. If it is not, check out [this fork](https://github.com/crykn/gdx-vfx). 
 - **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)**: uses a copy of `NestableFrameBuffer`, so it is compatible out of the box 
