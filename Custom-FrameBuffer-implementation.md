@@ -38,7 +38,7 @@ java.lang.IllegalStateException: The currently bound framebuffer (0) doesn't mat
 `NestableFrameBuffer`s are provided by the [guacamole](https://github.com/crykn/guacamole/) library, which is automatically included with libgdx-screenmanager.
 
 ### External Libraries
-If you are using any external libraries, you need to ensure that they are using `NestableFrameBuffer`s as well. Some of the more popular libraries, where this is necessary, include:
+If you are using any external libraries, you need to ensure that they are using `NestableFrameBuffer`s as well or rebind the outer framebuffer again manually. Some of the more popular libraries, where this is necessary, include:
 
 - **[box2dlights](https://github.com/libgdx/box2dlights):** You can either use custom `LightMap` and `RayHandler` implementations (see [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/LightMap.java) and [here](https://github.com/lyze237-gamejams/FishOffSloth/blob/7952cceba6385c46588704fbb069a5a0688a4621/core/src/main/java/box2dLight/NestableRayHandler.java)) or, instead of calling `rayHandler.updateAndRender()`, do something like this:
    ```java
