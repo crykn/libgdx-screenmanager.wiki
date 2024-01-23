@@ -49,10 +49,10 @@ myButtonInScreenA.addListener(new ClickListener() {
 ```
 
 #### <sup>2</sup> Note 2:
-If automatic disposing of transitions is enabled (`ScreenManager#setAutoDispose(..., true)`), `transition.dispose()` is called as well.
+If automatic disposing of transitions is enabled (`ScreenManager#setAutoDispose(..., true)`), `transition.dispose()` is called as well. Check out [[this page|Config Options#automatic-disposal-of-screens--transitions]] for more information.
 
 #### <sup>3</sup> Note 3:
-If automatic disposing of screens is enabled (`ScreenManager#setAutoDispose(true, ...)`), `screenA.dispose()` is called as well.
+If automatic disposing of screens is enabled (`ScreenManager#setAutoDispose(true, ...)`), `screenA.dispose()` is called as well. Check out [[this page|Config Options#automatic-disposal-of-screens--transitions]] for more information.
 
 #### <sup>4</sup> Note 4:
 If there is a transition still going on while a new one is pushed, the new one is queued until the current one is finished. 
