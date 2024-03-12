@@ -29,8 +29,8 @@ public class MyGdxGame extends ManagedGame<ManagedScreen, ScreenTransition> {
 A full example can be found [here](https://github.com/crykn/libgdx-screenmanager/tree/master/src/example).
 
 There are a couple of additional things you should be aware of when using libgdx-screenmanager:
-- If you are planning on using **`FrameBuffer`s** inside of a screen, please take a look [here](https://github.com/crykn/libgdx-screenmanager/wiki/Custom-FrameBuffer-implementation). Please be aware, that some libraries (such as box2d-lights, for example) use framebuffers internally, so there are additional steps involved to get libgdx-screenmanager working with them.
-- **Screens and transitions can be reused** as often as you like, just push them again. If your screens are single-use, i.e. they should be disposed after they were shown once, you can use `ScreenManager#setAutoDispose`.
+- If you are planning on using **`FrameBuffer`s** inside of a screen, please take a look [[here|Custom FrameBuffer implementation]]. Please be aware, that some libraries (such as box2d-lights, for example) use framebuffers internally, so there are additional steps involved to get libgdx-screenmanager working with them. [[This page|Custom FrameBuffer implementation#external-libraries]] details what you have to do to get some of the more popular libraries running with libgdx-screenmanager.
+- **Screens and transitions can be reused** as often as you like, just push them again. If your screens are single-use, i.e. they should be disposed after they were shown once, you can use `ScreenManager#setAutoDispose`. Check out [[this page|Config Options#automatic-disposal-of-screens--transitions]] for more information.
 - If you are using **[viewports](https://github.com/libgdx/libgdx/wiki/Viewports)** in your screens (as you should!), be sure to apply them first. Also, if you're using the same SpriteBatch as some of your transitions, don't forget to set the projection matrix:
    ```java
    public class GreenScreen extends ManagedScreen {
@@ -96,3 +96,5 @@ public class BlueScreen extends ManagedScreen {
 
 }
 ```
+
+To disable screen clearing, return `null` in `getClearColor()`. This [can improve performance](https://github.com/crykn/libgdx-screenmanager/pull/30), but might have unforeseen consequences during transitions when the screens are transparent.
