@@ -5,7 +5,7 @@ Screens and transitions offer a lot of different methods (`show()`, `hide()`, `r
 myButtonInScreenA.addListener(new ClickListener() {              
     @Override
     public void clicked(InputEvent event, float x, float y) {
-        game.getScreenManager().pushScreen(screenB, new BlendingTransition(batch, 1.5F));
+        game.getScreenManager().pushScreen(new ScreenB(), new BlendingTransition(batch, 1.5F));
     };
 });
 ```
