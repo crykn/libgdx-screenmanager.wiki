@@ -6,7 +6,7 @@ By default, `ScreenManager#dispose()` (which is called by `ManagedApplication#di
 - a transition that is going on at the moment, as well as
 - any screens still queued to be shown. 
 
-Since screenmanager doesn't keep track of any old screens, `#dispose()` is _not_ called on screens that was previously shown (as long as it isn't still part of a transition at the moment). 
+Since screenmanager doesn't keep track of any old screens, `#dispose()` is _not_ called on screens that were previously shown (as long as they aren't still part of a transition at the moment). 
 
 A way around this is to **enable automatic disposal** for screens and transitions after they were hidden: `ScreenManager#setAutoDispose`. This means that `#dispose()` is called on the screen or transition right after `hide()`. See [[here|Lifecycle Example]] for a detailed walkthrough of the call order. If you enable automatic disposal, your screens and transitions cannot be reused. They'll have to be recreated instead.
 
@@ -54,7 +54,7 @@ public class FirstScreen extends ManagedScreen {
 }
 ```
 
-Now we push a second screen: `screenManager.pushScreen(screens.get("secondScreen"), null)`. This leads to the first screen being disposed. If the first screen is pushed again (`screenManager.pushScreen(screens.get("firstScreen"), null);`) `batch` and `img` have already been disposed, so rendering with them won't work. If you want to push the first screen again, you'll have to create a new instance: screenManager.pushScreen(new FirstScreen(), null);
+Now we push a second screen: `screenManager.pushScreen(screens.get("secondScreen"), null)`. This leads to the first screen being disposed. If the first screen is pushed again (`screenManager.pushScreen(screens.get("firstScreen"), null);`) `batch` and `img` have already been disposed, so rendering with them won't work. If you want to push the first screen again, you'll have to create a new instance: `screenManager.pushScreen(new FirstScreen(), null);`
 
 ## Enable Depth Buffers
 
