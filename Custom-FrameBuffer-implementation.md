@@ -46,15 +46,13 @@ If you are using any external libraries, you need to ensure that they are using 
    rayHandler.update();
 
    // Save the current FBO status
-   int previousFBOHandle = GLUtils.getBoundFboHandle(); // GLUtils is part of https://github.com/crykn/guacamole
-   int[] previousViewport = GLUtils.getViewport();
+   int[] previousState = ScreenFboUtils.retrieveFboStatus(); 
 
    // Prepare the lights
    rayHandler.prepareRender();
 		
    // Restore the FBO status
-   Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
-   Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
+   ScreenFboUtils.restoreFboStatus(previousState);
 
    // Render to the screen
    rayHandler.renderOnly();
@@ -62,8 +60,7 @@ If you are using any external libraries, you need to ensure that they are using 
 - **[gdx-gltf](https://github.com/mgsx-dev/gdx-gltf):** instead of calling `sceneManager.render()`, something like this may work:
    ```java
    // Save the current FBO status
-   int previousFBOHandle = GLUtils.getBoundFboHandle(); // GLUtils is part of https://github.com/crykn/guacamole
-   int[] previousViewport = GLUtils.getViewport();
+   int[] previousState = ScreenFboUtils.retrieveFboStatus(); 
 
    // Prepare the scene
    sceneManager.renderShadows();
@@ -71,11 +68,10 @@ If you are using any external libraries, you need to ensure that they are using 
    sceneManager.renderTransmission();
 
    // Restore the FBO status
-   Gdx.gl20.glBindFramebuffer(GL20.GL_FRAMEBUFFER, previousFBOHandle);
-   Gdx.gl20.glViewport(previousViewport[0], previousViewport[1], previousViewport[2], previousViewport[3]);
+   ScreenFboUtils.restoreFboStatus(previousState);
 
    // Render to the screen
    sceneManager.renderColors();
    ``` 
-- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s `VfxFrameBuffer`s are compatible with libgdx-screenmanager, but you might need to ensure that VfxManager is using the right clear color: `vfxManager.cleanUpBuffers(getClearColor())`. If you are running into any problems, check out [this fork](https://github.com/crykn/gdx-vfx). 
-- **[JamesTKhan/Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`.
+- **[gdx-vfx](https://github.com/crashinvaders/gdx-vfx)**'s `VfxFrameBuffer`s are compatible with libgdx-screenmanager, but you might need to ensure that VfxManager is using the right clear color: `vfxManager.cleanUpBuffers(getClearColor())`. If you are running into any problems, check out [this fork](https://github.com/crykn/gdx-vfx) which is using `NestableFrameBuffer`s. 
+- **[Mundus](https://github.com/JamesTKhan/Mundus)** is compatible out of the box, since it uses a copy of `NestableFrameBuffer`.
