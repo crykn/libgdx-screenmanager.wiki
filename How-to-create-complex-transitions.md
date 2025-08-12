@@ -36,7 +36,7 @@ protected void onClick() {
 
 	// After 0.35 seconds start the transition, so the screens begin to blend
 	SequenceAction secondActionSequence = new SequenceAction();
-	secondActionSequence(Actions.delay(0.35F));
+	secondActionSequence.addAction(Actions.delay(0.35F));
 	secondActionSequence.addAction(Actions.run(() -> application
 		.getScreenManager().pushScreen(nextScreen, blendingTransition)));
 
