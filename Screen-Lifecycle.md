@@ -1,8 +1,8 @@
-## Managed Game
+## `ManagedGame`
 
-ManagedGame offers all the methods, that `Game`, `ApplicationAdapter` or [`ApplicationListener`](https://github.com/libgdx/libgdx/wiki/The-life-cycle#applicationlistener) would, as well. Nearly all of those method calls are handed down to the screens via the screen manager, so it is important to not forget calling the super methods when overriding any of these!
+ManagedGame offers all the methods, that `Game`, `ApplicationAdapter` or [`ApplicationListener`](https://github.com/libgdx/libgdx/wiki/The-life-cycle#applicationlistener) would as well. Nearly all of those method calls are handed down to the screens via the screen manager, so it is important to not forget calling the super methods when overriding any of these!
 
-## ManagedScreen
+## `ManagedScreen`
 | Method | Description |
 | ------ | ----------- |
 | `show()` | Called when this screen becomes the active screen. Note that at first, the screen may be rendered as part of a transition. If you want to reuse screen instances, this is the place where the screen should be reset. Right after this method, `#resize(int, int)` is called. |
