@@ -14,7 +14,7 @@ public class MyGdxGame extends ManagedGame<ManagedScreen, ScreenTransition> {
 	public final void create() {
 		super.create();
 
-		// Do some basic stuff
+		// Create batch
 		this.batch = new SpriteBatch();
 
 		// Push the first screen using a blending transition
@@ -54,7 +54,10 @@ There are a couple of additional things you should be aware of when using libgdx
    	}
    }
    ```
-
+- Rendering **semitransparent textures** into a `FrameBuffer` can lead to artefacts with the default blend modes of the sprite batch. You should therefore change them accordingly. If you don't depend on other blend modes in your application you can the following right after creating the sprite batch:
+   ```java
+   batch.setBlendFunctionSeparate(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA, GL20.GL_ONE, GL20.GL_ONE_MINUS_SRC_ALPHA);
+   ```
 ## Additional Features
 
 libgdx-screenmanager offers a few additional features, that you can use in your game: 
